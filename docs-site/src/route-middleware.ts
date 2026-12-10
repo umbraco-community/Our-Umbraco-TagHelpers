@@ -1,7 +1,7 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 import { getCollection } from 'astro:content';
 import { isNew, isUnreleased } from './lib/versions';
-import { searchTitle, setTitle } from './lib/seo';
+import { addStructuredData, canonicalUrl, searchTitle, setTitle, structuredData } from './lib/seo';
 
 type SidebarEntry = StarlightRouteData['sidebar'][number];
 
@@ -33,6 +33,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 	const route = context.locals.starlightRoute;
 	const title = searchTitle(route);
 	if (title) setTitle(route.head, title);
+	const url = canonicalUrl(route.head);
+	if (url) addStructuredData(route.head, structuredData(route, url));
 
 	const badges = await getBadges();
 	if (badges.size === 0) return;
