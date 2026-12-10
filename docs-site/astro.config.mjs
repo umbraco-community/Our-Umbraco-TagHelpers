@@ -14,6 +14,9 @@ const base = process.env.DOCS_BASE || '/Our-Umbraco-TagHelpers';
 // The picture LinkedIn, Slack, Discord and others show when a page is shared (public/og-image.png,
 // 1200 x 630). Without it they pick the first image on the page, such as a contributor's avatar.
 const shareImage = new URL(`${base.replace(/\/$/, '')}/og-image.png`, site).href;
+// A pull request preview (DOCS_SITE set) mustn't show up in search results next to the real site.
+const isPreview = Boolean(process.env.DOCS_SITE);
+
 const shareImageAlt = 'Our Umbraco TagHelpers: less C# in your Razor, more HTML. Razor tag helpers for Umbraco 16, 17, 18 and 19.';
 
 export default defineConfig({
@@ -34,6 +37,7 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
 				{ tag: 'meta', attrs: { property: 'og:image:alt', content: shareImageAlt } },
 				{ tag: 'meta', attrs: { name: 'twitter:image', content: shareImage } },
+				...(isPreview ? [{ tag: /** @type {const} */ ('meta'), attrs: { name: 'robots', content: 'noindex' } }] : []),
 			],
 			social: [{ icon: 'github', label: 'GitHub', href: repo }],
 			editLink: { baseUrl: `${repo}/edit/v2/dev/docs-site/` },
