@@ -86,6 +86,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           # Previews are served from the root of their own URL, not GitHub Pages' /Our-Umbraco-TagHelpers/
           DOCS_BASE: ${{ github.event_name == 'pull_request' && '/' || '' }}
+          # ...at their own address, set by docs-preview.yml (wrangler preview --name pr-<number>) on the
+          # Worker our-umbraco-taghelpers-docs in the umbraco-community-repos workers.dev subdomain
+          DOCS_SITE: ${{ github.event_name == 'pull_request' && format('https://pr-{0}-our-umbraco-taghelpers-docs.umbraco-community-repos.workers.dev', github.event.pull_request.number) || '' }}
         run: npm run build
 
       # Only static files and the pull request number. docs-preview.yml treats both as untrusted, as a

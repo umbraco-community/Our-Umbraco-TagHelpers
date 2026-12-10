@@ -6,8 +6,9 @@ const repo = 'https://github.com/umbraco-community/Our-Umbraco-TagHelpers';
 
 // Served from GitHub Pages at https://umbraco-community.github.io/Our-Umbraco-TagHelpers/
 // To move to a custom domain later, set `site` to it and make the default `base` '/'.
-// Pull request previews (docs-preview.yml) are served from the root, so they build with DOCS_BASE=/.
-const site = 'https://umbraco-community.github.io';
+// Pull request previews (docs-preview.yml) are served from the root of their own address, so they build
+// with DOCS_BASE=/ and DOCS_SITE set to that address (the share image and canonical links then point there).
+const site = process.env.DOCS_SITE || 'https://umbraco-community.github.io';
 const base = process.env.DOCS_BASE || '/Our-Umbraco-TagHelpers';
 
 // The picture LinkedIn, Slack, Discord and others show when a page is shared (public/og-image.png,
