@@ -6,7 +6,7 @@ Our.Umbraco.TagHelpers v2 ships **one NuGet package for several Umbraco majors**
 |---|---|---|
 | `net9.0` | 16 | 16.0.0 |
 | `net10.0` | 17 (LTS), 18 | 17.0.0 |
-| `net11.0` | 19 | 19.0.0-rc2 |
+| `net11.0` | 19 | 19.0.0 |
 
 Because Umbraco 17 and 18 share `net10.0`, the 17-built DLL also has to work on 18. That's binary compatibility, not just source compatibility: a member that moves between versions breaks at runtime even when the code compiles (see [What broke last time](#what-broke-last-time)). The cross-version Playwright suite exists to catch exactly that.
 
@@ -100,5 +100,6 @@ Keep this list up to date. It's where to look first.
   - `POST /preview` was removed in 18 (use the document's `preview-url`).
   - The OpenAPI document moved in 18.
   - Concurrent first logins on a fresh 16 site can fail with "The specified 'client_id' is invalid", so the test setup logs in one user at a time.
+- **19 RC to stable (December 2026):** nothing in the library broke between the RCs and 19.0.0. uSync 19.0.0 wasn't released on the same day, so the demo site used the latest uSync RC (19.0.0-rc3), which accepts Umbraco 19.0.0. The package doesn't use uSync, so this doesn't hold up a release.
 - **Umbraco 17:** `UseHttps` defaults to true (the test sites set `Umbraco__CMS__Global__UseHttps=false`).
 - **uSync on 18 and 19:** the first-boot import warns `MemberTypeHandler ... Cannot change the Key of an existing PropertyType`. This is harmless.

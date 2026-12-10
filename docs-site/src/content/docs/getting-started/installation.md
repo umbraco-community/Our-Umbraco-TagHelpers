@@ -41,9 +41,9 @@ Version 2 of the package supports these Umbraco versions from the same package:
 | 16 | .NET 9 | |
 | 17 | .NET 10 | Long-term support (LTS) |
 | 18 | .NET 10 | |
-| 19 | .NET 11 | Release candidate |
+| 19 | .NET 11 | |
 
-Version 1.x of the package was built for earlier versions of Umbraco, starting with Umbraco 9.
+Version 1.x of the package is for Umbraco 9 to 15. Its last release is [1.2.1](https://www.nuget.org/packages/Our.Umbraco.TagHelpers/1.2.1).
 
 ## Next steps
 

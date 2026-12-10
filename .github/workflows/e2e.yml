@@ -66,9 +66,6 @@ jobs:
     name: Umbraco ${{ matrix.umbraco }} (${{ matrix.os }}, ${{ matrix.source }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
-    # Umbraco 19 is a release candidate: report failures without blocking the PR.
-    # Remove when the package moves to Umbraco 19.0.0 stable.
-    continue-on-error: ${{ matrix.umbraco == 19 }}
     # bash on every OS (Git Bash on Windows), so a failing command in a multi-line step fails the step
     defaults:
       run:
