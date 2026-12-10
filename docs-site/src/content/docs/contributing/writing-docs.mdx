@@ -54,13 +54,13 @@ usage: element
 
 | Frontmatter | What it's for |
 |---|---|
-| `title` | The tag as it's written in Razor: `<our-example>` for an element, `our-example` for an attribute. |
+| `title` | The tag as it's written in Razor: `<our-example>` for an element, `our-example` for an attribute. In search results and link previews it becomes "`<our-example>` tag helper for Umbraco". |
 | `description` | One sentence. It's the page's description in search results and in the [overview](../../tag-helpers/). |
 | `addedIn` | The package version it first ships in, such as `2.2.0`. |
-| `usage` | `element` or `attribute`. Pages with it are listed in the overview table. |
+| `usage` | `element` or `attribute`. Pages with it are listed in the overview table, and get the longer search title. |
 | `removedIn` | The version that removed it, if it's gone. |
 
-The page then appears in the sidebar and the overview table by itself.
+The page then appears in the sidebar, the overview table, the sitemap and [`llms.txt`](../../llms.txt) by itself, with structured data for search engines and a "Last updated" date from git.
 
 ## Version badges
 
