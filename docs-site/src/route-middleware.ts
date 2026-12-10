@@ -1,6 +1,7 @@
 import { defineRouteMiddleware, type StarlightRouteData } from '@astrojs/starlight/route-data';
 import { getCollection } from 'astro:content';
 import { isNew, isUnreleased } from './lib/versions';
+import { searchTitle, setTitle } from './lib/seo';
 
 type SidebarEntry = StarlightRouteData['sidebar'][number];
 
@@ -29,6 +30,10 @@ function pageId(href: string) {
 }
 
 export const onRequest = defineRouteMiddleware(async (context) => {
+	const route = context.locals.starlightRoute;
+	const title = searchTitle(route);
+	if (title) setTitle(route.head, title);
+
 	const badges = await getBadges();
 	if (badges.size === 0) return;
 
@@ -41,5 +46,5 @@ export const onRequest = defineRouteMiddleware(async (context) => {
 			}
 		}
 	};
-	apply(context.locals.starlightRoute.sidebar);
+	apply(route.sidebar);
 });
