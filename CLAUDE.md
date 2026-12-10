@@ -1,6 +1,6 @@
 # Our.Umbraco.TagHelpers
 
-Community NuGet package of ASP.NET Core Razor tag helpers for Umbraco. Version 2 is **one package for Umbraco 16, 17, 18 and 19**, multi-targeted `net9.0` (16), `net10.0` (17 LTS and 18) and `net11.0` (19, release candidate).
+Community NuGet package of ASP.NET Core Razor tag helpers for Umbraco. Version 2 is **one package for Umbraco 16, 17, 18 and 19**, multi-targeted `net9.0` (16), `net10.0` (17 LTS and 18) and `net11.0` (19).
 
 ## Layout
 

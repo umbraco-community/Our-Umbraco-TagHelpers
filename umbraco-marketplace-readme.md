@@ -101,7 +101,7 @@ Then add this line at the bottom of `Views/_ViewImports.cshtml`:
 | 18 | .NET 10 |
 | 19 | .NET 11 |
 
-Version 1.x supports earlier versions of Umbraco, from Umbraco 9.
+Version 1.x is for Umbraco 9 to 15; its last release is 1.2.1.
 
 ## Open source
 
