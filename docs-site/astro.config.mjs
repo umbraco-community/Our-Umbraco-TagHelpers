@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightLlmsTxt from 'starlight-llms-txt';
 
 const repo = 'https://github.com/umbraco-community/Our-Umbraco-TagHelpers';
 
@@ -56,6 +57,25 @@ export default defineConfig({
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
 			routeMiddleware: './src/route-middleware.ts',
+			// llms.txt, llms-full.txt and llms-small.txt: the docs as plain text for AI assistants (llmstxt.org)
+			plugins: [
+				starlightLlmsTxt({
+					projectName: 'Our.Umbraco.TagHelpers',
+					description:
+						'A community NuGet package of ASP.NET Core Razor tag helpers for Umbraco CMS 16, 17, 18 and 19 (one package, multi-targeted net9.0, net10.0 and net11.0).',
+					details: [
+						'- Install with `dotnet add package Our.Umbraco.TagHelpers`, then add `@addTagHelper *, Our.Umbraco.TagHelpers` to `Views/_ViewImports.cshtml`.',
+						'- Tag helpers are used in Razor views either as their own element (such as `<our-img>`) or as an attribute on any element (such as `our-if`).',
+						'- Version 1.x is for Umbraco 9 to 15; this documentation is for version 2.',
+					].join('\n'),
+					customSets: [
+						{ label: 'Tag helpers', paths: ['tag-helpers/**'], description: 'every tag helper, its attributes and examples' },
+					],
+					promote: ['index*', 'getting-started/**', 'tag-helpers/**'],
+					// Avatars and names only
+					exclude: ['contributors'],
+				}),
+			],
 			// Code block themes and styles are in ec.config.mjs
 			sidebar: [
 				{ label: 'Getting started', items: [{ autogenerate: { directory: 'getting-started' } }] },
