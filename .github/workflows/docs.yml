@@ -66,6 +66,8 @@ jobs:
         with:
           # The build doesn't need git credentials, and its output is uploaded as an artifact
           persist-credentials: false
+          # The whole history, for each page's "Last updated" date (a shallow clone gives every page today's date)
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v7

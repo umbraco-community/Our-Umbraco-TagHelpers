@@ -41,6 +41,8 @@ export default defineConfig({
 			],
 			social: [{ icon: 'github', label: 'GitHub', href: repo }],
 			editLink: { baseUrl: `${repo}/edit/v2/dev/docs-site/` },
+			// The date each page last changed in git. Shown at the foot of the page and given to search engines.
+			lastUpdated: true,
 			customCss: [
 				'@fontsource-variable/literata/opsz.css',
 				'@fontsource-variable/source-sans-3/wght.css',
